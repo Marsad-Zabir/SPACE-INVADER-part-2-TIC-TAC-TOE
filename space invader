@@ -1,0 +1,45 @@
+import pygame
+import sys
+pygame.init()
+
+WIDTH , HEIGHT = 300, 300
+LINE_WIDTH = 5
+BOARD_ROWS = 3
+BOARD_COLS = 3
+SQUARE_SIZE = WIDTH // BOARD_COLS
+CIRCLE_RADIUS = SQUARE_SIZE // 3
+CIRCLE_WIDTH = 15
+CROSS_WIDTH = 15
+SPACE = SQUARE_SIZE // 4
+
+BG_COLOR = (28 , 170, 156)
+LINE_COLOR = (23 , 145, 135)
+CIRCLE_COLOR = (239 , 231, 200)
+CROSS_COLOR = (66, 66, 66)
+
+screen = pygame.display.set_mode(WIDTH , HEIGHT)
+pygame.display.set_caption("TIC TAC TOE")
+
+screen.fill(BG_COLOR)
+
+board = [[None for _ in range(BOARD_COLS)] for _ in range(BOARD_ROWS)]
+def draw_lines():
+  pygame.draw.line(screen, LINE_COLOR, (0, SQUARE_SIZE), (WIDTH, SQUARE_SIZE, LINE_WIDTH))
+  
+  pygame.draw.line(screen, LINE_COLOR, (0, 2 * SQUARE_SIZE), (WIDTH, 2 * SQUARE_SIZE, LINE_WIDTH))
+  pygame.draw.line(screen, LINE_COLOR, (SQUARE_SIZE , 0), ( SQUARE_SIZE, HEIGHT ),LINE_WIDTH)
+  pygame.draw.line(screen, LINE_COLOR, (2 * SQUARE_SIZE , 0), (2 *  SQUARE_SIZE, HEIGHT ),LINE_WIDTH)
+
+def draw_figurees():
+  for row in range(BOARD_ROWS):
+    for col in range(BOARD_COLS):
+      if board[row][col] == "0" :
+        pygame.draw.circle(screen , CIRCLE_COLOR, center: (int(col * SQUARE_SIZE + SQUARE_SIZE // 2),
+        int(row * SQUARE_SIZE = SQUARE_SIZE // 2), CIRCLE_RADIUS , CIRCLE_WIDTH)
+      elif board[row][col] == "X":
+        start_disc = (col * SQUARE_SIZE + SPACE, row * SQUARE_SIZE + SPACE)
+        end_disc = (col * SQUARE_SIZE + SQUARE_SIZE - SPACE, row * SQUARE_SIZE + SQUARE_SIZE - SPACE)
+        pygame.draw.line(screen, CROSS_COLOR , start_disc , end_disc, CROSS_WIDTH)
+        start_asc = (col * SQUARE_SIZE + SPACE, row * SQUARE_SIZE + SPACE)
+        end_asc = (col * SQUARE_SIZE + SQUARE_SIZE - SPACE, row * SQUARE_SIZE + SQUARE_SIZE - SPACE)
+        pygame.draw.line(screen, CROSS_COLOR , start_disc , end_disc, CROSS_WIDTH)
